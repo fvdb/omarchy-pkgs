@@ -52,7 +52,7 @@ package() {
       "${pkgdir}/usr/share/icons/hicolor/512x512/apps/grok-bot.png"
   fi
 
-  # The .deb may ship /usr/bin/grok-bot via postinst; we always install a Wayland wrapper.
+  # Always install our Wayland wrapper; do not keep any /usr/bin from the .deb.
   rm -f "${pkgdir}/usr/bin/grok-bot" "${pkgdir}/usr/bin/sand"
   install -Dm755 "${srcdir}/grok-bot.sh" "${pkgdir}/usr/bin/grok-bot"
   ln -s grok-bot "${pkgdir}/usr/bin/sand"
